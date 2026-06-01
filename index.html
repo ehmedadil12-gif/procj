@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج الجرد المحاسبي - خليل شيخ محمد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .developer {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f1f8e9;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef5350, #c62828);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(198, 40, 40, 0.4);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #42a5f5, #1565c0);
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f1f8e9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+        }
+
+        .stat-card.purchases {
+            border-left-color: #2196f3;
+        }
+
+        .stat-card.sales {
+            border-left-color: #4caf50;
+        }
+
+        .stat-card.profit {
+            border-left-color: #ff9800;
+        }
+
+        .stat-card.loss {
+            border-left-color: #f44336;
+        }
+
+        .stat-card .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-card .stat-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 برنامج الجرد المحاسبي</h1>
+            <div class="subtitle">خاص بالمحل التجاري</div>
+            <div style="font-size: 1.5em; margin: 15px 0; font-weight: bold;">خليل شيخ محمد</div>
+            <div class="developer">👨‍💻 تصميم وبرمجة: أحمد درويش</div>
+        </div>
+
+        <!-- إضافة منتج -->
+        <div class="main-card">
+            <h2 style="color: #2e7d32; margin-bottom: 20px;">📝 إضافة منتج جديد</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="productName" placeholder="أدخل اسم المنتج">
+                </div>
+                <div class="input-group">
+                    <label>سعر الجملة (شراء)</label>
+                    <input type="number" id="purchasePrice" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="input-group">
+                    <label>سعر البيع (مبيع)</label>
+                    <input type="number" id="sellingPrice" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="input-group">
+                    <label>الكمية المشتراة</label>
+                    <input type="number" id="quantityPurchased" placeholder="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>الكمية المباعة</label>
+                    <input type="number" id="quantitySold" placeholder="0" min="0">
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn btn-primary" onclick="addProduct()">➕ إضافة المنتج</button>
+                <button class="btn btn-info" onclick="resetForm()">🔄 مسح الحقول</button>
+            </div>
+        </div>
+
+        <!-- جدول المنتجات -->
+        <div class="main-card">
+            <h2 style="color: #2e7d32; margin-bottom: 20px;">📋 قائمة المنتجات والجرد</h2>
+            <div class="table-container">
+                <table id="productTable">
+                    <thead>
+                        <tr>
+                            <th>اسم المنتج</th>
+                            <th>سعر الجملة</th>
+                            <th>سعر البيع</th>
+                            <th>الكمية المشتراة</th>
+                            <th>الكمية المباعة</th>
+                            <th>المتبقي</th>
+                            <th>التكلفة الكلية</th>
+                            <th>الإيرادات</th>
+                            <th>الربح/الخسارة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="stats-grid">
+            <div class="stat-card purchases">
+                <div class="stat-label">💰 إجمالي المشتريات</div>
+                <div class="stat-value" id="totalPurchases" style="color: #2196f3;">0.00 $</div>
+            </div>
+            <div class="stat-card sales">
+                <div class="stat-label">💵 إجمالي المبيعات</div>
+                <div class="stat-value" id="totalSales" style="color: #4caf50;">0.00 $</div>
+            </div>
+            <div class="stat-card profit">
+                <div class="stat-label">📈 إجمالي الأرباح</div>
+                <div class="stat-value" id="totalProfit" style="color: #ff9800;">0.00 $</div>
+            </div>
+            <div class="stat-card loss">
+                <div class="stat-label">📉 إجمالي الخسائر</div>
+                <div class="stat-value" id="totalLoss" style="color: #f44336;">0.00 $</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let products = [];
+
+        // تحميل البيانات من localStorage
+        function loadProducts() {
+            const saved = localStorage.getItem('khalilProducts');
+            if (saved) {
+                products = JSON.parse(saved);
+                displayProducts();
+                updateStats();
+            }
+        }
+
+        // حفظ البيانات في localStorage
+        function saveProducts() {
+            localStorage.setItem('khalilProducts', JSON.stringify(products));
+        }
+
+        // إضافة منتج جديد
+        function addProduct() {
+            const name = document.getElementById('productName').value.trim();
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value);
+            const sellingPrice = parseFloat(document.getElementById('sellingPrice').value);
+            const quantityPurchased = parseInt(document.getElementById('quantityPurchased').value);
+            const quantitySold = parseInt(document.getElementById('quantitySold').value);
+
+            // التحقق من صحة البيانات
+            if (!name) {
+                alert('الرجاء إدخال اسم المنتج');
+                return;
+            }
+            if (isNaN(purchasePrice) || purchasePrice <= 0) {
+                alert('الرجاء إدخال سعر جملة صحيح');
+                return;
+            }
+            if (isNaN(sellingPrice) || sellingPrice <= 0) {
+                alert('الرجاء إدخال سعر بيع صحيح');
+                return;
+            }
+            if (isNaN(quantityPurchased) || quantityPurchased < 0) {
+                alert('الرجاء إدخال كمية مشتراة صحيحة');
+                return;
+            }
+            if (isNaN(quantitySold) || quantitySold < 0) {
+                alert('الرجاء إدخال كمية مباعة صحيحة');
+                return;
+            }
+            if (quantitySold > quantityPurchased) {
+                alert('لا يمكن أن تكون الكمية المباعة أكبر من الكمية المشتراة');
+                return;
+            }
+
+            const product = {
+                id: Date.now(),
+                name: name,
+                purchasePrice: purchasePrice,
+                sellingPrice: sellingPrice,
+                quantityPurchased: quantityPurchased,
+                quantitySold: quantitySold
+            };
+
+            products.push(product);
+            saveProducts();
+            displayProducts();
+            updateStats();
+            resetForm();
+        }
+
+        // حذف منتج
+        function deleteProduct(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                displayProducts();
+                updateStats();
+            }
+        }
+
+        // عرض المنتجات في الجدول
+        function displayProducts() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            products.forEach(product => {
+                const remaining = product.quantityPurchased - product.quantitySold;
+                const totalCost = product.purchasePrice * product.quantityPurchased;
+                const totalRevenue = product.sellingPrice * product.quantitySold;
+                const profitLoss = totalRevenue - (product.purchasePrice * product.quantitySold);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${product.name}</strong></td>
+                    <td>${product.purchasePrice.toFixed(2)} $</td>
+                    <td>${product.sellingPrice.toFixed(2)} $</td>
+                    <td>${product.quantityPurchased}</td>
+                    <td>${product.quantitySold}</td>
+                    <td>${remaining}</td>
+                    <td>${totalCost.toFixed(2)} $</td>
+                    <td>${totalRevenue.toFixed(2)} $</td>
+                    <td style="color: ${profitLoss >= 0 ? '#4caf50' : '#f44336'}; font-weight: bold;">
+                        ${profitLoss >= 0 ? '+' : ''}${profitLoss.toFixed(2)} $
+                    </td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteProduct(${product.id})" style="padding: 8px 15px;">
+                            🗑️ حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            let totalPurchases = 0;
+            let totalSales = 0;
+            let totalProfit = 0;
+            let totalLoss = 0;
+
+            products.forEach(product => {
+                const cost = product.purchasePrice * product.quantityPurchased;
+                const revenue = product.sellingPrice * product.quantitySold;
+                const profitLoss = revenue - (product.purchasePrice * product.quantitySold);
+                
+                totalPurchases += cost;
+                totalSales += revenue;
+                
+                if (profitLoss > 0) {
+                    totalProfit += profitLoss;
+                } else if (profitLoss < 0) {
+                    totalLoss += Math.abs(profitLoss);
+                }
+            });
+
+            document.getElementById('totalPurchases').textContent = totalPurchases.toFixed(2) + ' $';
+            document.getElementById('totalSales').textContent = totalSales.toFixed(2) + ' $';
+            document.getElementById('totalProfit').textContent = '+' + totalProfit.toFixed(2) + ' $';
+            document.getElementById('totalLoss').textContent = '-' + totalLoss.toFixed(2) + ' $';
+        }
+
+        // مسح الحقول
+        function resetForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('purchasePrice').value = '';
+            document.getElementById('sellingPrice').value = '';
+            document.getElementById('quantityPurchased').value = '';
+            document.getElementById('quantitySold').value = '';
+        }
+
+        // تحميل البيانات عند بدء التشغيل
+        loadProducts();
+    </script>
+</body>
+</html>
